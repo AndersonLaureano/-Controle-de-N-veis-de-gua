@@ -1,0 +1,47 @@
+import colorama
+from colorama import Fore, Style
+
+# Inicializa o colorama para garantir compatibilidade com diferentes sistemas operacionais
+colorama.init()
+
+def exibir_alerta_reservatorio(nivel_indice):
+    """
+    Função responsável por definir a cor e exibir a mensagem 
+    conforme o índice do nível informado (0 a 4).
+    """
+    
+    # Lista de níveis/mensagens conforme o enunciado
+    niveis = [
+        {"situacao": "Nível 1: Muito baixo (crítico)", "cor": Fore.RED},
+        {"situacao": "Nível 2: Baixo", "cor": Fore.YELLOW},
+        {"situacao": "Nível 3: Médio", "cor": Fore.GREEN},
+        {"situacao": "Nível 4: Alto", "cor": Fore.CYAN},
+        {"situacao": "Nível 5: Muito alto (alerta)", "cor": Fore.BLUE}
+    ]
+
+    # Validação simples para evitar erro de índice fora da lista
+    if 0 <= nivel_indice < len(niveis):
+        alerta = niveis[nivel_indice]
+        
+        # Exibe a mensagem com a cor correspondente
+        print(f"{alerta['cor']}{alerta['situacao']}{Style.RESET_ALL}")
+    else:
+        print("Erro: Nível de reservatório inválido.")
+
+def simular_monitoramento():
+    """
+    Função principal que simula o monitoramento do reservatório.
+    """
+    print("-" * 40)
+    print("SISTEMA DE MONITORAMENTO DE RESERVATÓRIO")
+    print("-" * 40)
+
+    # Simulação percorrendo todos os níveis da lista
+    for i in range(5):
+        exibir_alerta_reservatorio(i)
+
+    print("-" * 40)
+    print("Monitoramento finalizado.")
+
+if __name__ == "__main__":
+    simular_monitoramento()
